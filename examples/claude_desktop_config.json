@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "deepmap-mcp": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "deepmap_mcp.cli",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "PYTHONPATH": "/Users/apple/Projects/Agent4agent/deepmap-mcp/src",
+        "DEEPMAP_MCP_DATASET_PATH": "/Users/apple/.cache/deepmap-mcp/CRISPRGeneEffect.csv"
+      }
+    }
+  }
+}

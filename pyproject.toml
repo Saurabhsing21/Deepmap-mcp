@@ -1,0 +1,71 @@
+[project]
+name = "deepmap-mcp"
+version = "0.1.0"
+description = "Model Context Protocol server for DepMap gene dependency data"
+authors = [
+  { name = "DeepMap MCP Maintainers" }
+]
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+keywords = ["mcp", "depmap", "bioinformatics"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Typing :: Typed"
+]
+dependencies = [
+  "mcp>=1.0.0",
+  "pandas>=2.0.0",
+  "pydantic>=2.8.0",
+  "pydantic-settings>=2.0.0",
+  "typer>=0.12.0",
+  "httpx>=0.27.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/deepmap-mcp"
+Repository = "https://github.com/your-org/deepmap-mcp"
+Issues = "https://github.com/your-org/deepmap-mcp/issues"
+
+[project.scripts]
+deepmap-mcp = "deepmap_mcp.cli:main"
+dmmcp = "deepmap_mcp.cli:main"
+deepmap-mcp-download-data = "deepmap_mcp.scripts.download_data:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.23.0",
+  "ruff>=0.11.0"
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deepmap_mcp"]
+only-include = ["src/deepmap_mcp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/deepmap_mcp/tools/search_gene/description.txt" = "deepmap_mcp/tools/search_gene/description.txt"
+"src/deepmap_mcp/tools/summary/description.txt" = "deepmap_mcp/tools/summary/description.txt"
+"src/deepmap_mcp/tools/top_dependencies/description.txt" = "deepmap_mcp/tools/top_dependencies/description.txt"
+"src/deepmap_mcp/tools/metadata/description.txt" = "deepmap_mcp/tools/metadata/description.txt"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["test"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]

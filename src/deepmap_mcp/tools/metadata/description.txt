@@ -1,0 +1,1 @@
+Return local DepMap dataset metadata, including dataset path, release label, and table dimensions.

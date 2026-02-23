@@ -1,0 +1,2 @@
+Compute aggregate DepMap dependency metrics for one gene.
+Includes average gene effect, strong dependency fraction, normalized score, and confidence.

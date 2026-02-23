@@ -1,0 +1,2 @@
+List the strongest DepMap cell-line dependencies for a gene.
+Rows are ranked by most negative gene effect values.

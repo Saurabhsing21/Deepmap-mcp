@@ -1,0 +1,2 @@
+Search DepMap genes by symbol using a partial or exact query string.
+Returns canonical symbols and original dataset column names.
