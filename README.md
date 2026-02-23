@@ -135,4 +135,4 @@ uv run pytest
 ---
 
 ## 📄 License
-MIT © 2026 DeepMap MCP Contributors. Part of the **Agent4Target** ecosystem.
+MIT © 2026 DeepMap MCP Contributors. 
